@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>基本調味料レシピ</title>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600&family=DM+Mono:wght@400;500&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #F5F0E8;
+  --warm-white: #FAF8F4;
+  --dark: #1C1A16;
+  --ink: #2E2B24;
+  --mid: #7A766D;
+  --light: #B8B2A7;
+  --accent: #C8541A;
+  --accent-light: #F0DDD2;
+  --green: #3A6B4A;
+  --green-light: #D8EBE0;
+  --border: rgba(44,40,32,0.12);
+  --border-strong: rgba(44,40,32,0.25);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: 'Noto Sans JP', sans-serif;
+  font-weight: 300;
+  min-height: 100vh;
+}
+
+/* ── Header ── */
+.header {
+  background: var(--dark);
+  padding: 2rem 2rem 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+.header::before {
+  content: '';
+  position: absolute;
+  top: -40px; right: -40px;
+  width: 200px; height: 200px;
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 50%;
+}
+.header::after {
+  content: '';
+  position: absolute;
+  top: -80px; right: -80px;
+  width: 280px; height: 280px;
+  border: 1px solid rgba(255,255,255,0.04);
+  border-radius: 50%;
+}
+.header-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.header-title {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--warm-white);
+  line-height: 1.2;
+  margin-bottom: 6px;
+}
+.header-sub {
+  font-size: 12px;
+  color: rgba(255,255,255,0.4);
+  letter-spacing: 0.05em;
+}
+
+/* ── Main ── */
+.main { padding: 1.5rem 1.25rem 4rem; max-width: 600px; margin: 0 auto; }
+
+/* ── Section Labels ── */
+.sec-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  color: var(--light);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sec-label::after {
+  content: '';
+  flex: 1;
+  height: 0.5px;
+  background: var(--border);
+}
+
+/* ── Ingredient Input ── */
+.input-wrap {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.ing-input {
+  flex: 1;
+  padding: 11px 14px;
+  background: var(--warm-white);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-size: 14px;
+  font-family: 'Noto Sans JP', sans-serif;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.2s;
+}
+.ing-input::placeholder { color: var(--light); }
+.ing-input:focus { border-color: var(--border-strong); }
+
+.add-btn {
+  padding: 11px 18px;
+  background: var(--dark);
+  color: var(--cream);
+  border: none;
+  border-radius: 4px;
+  font-size: 13px;
+  font-family: 'Noto Sans JP', sans-serif;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+.add-btn:hover { background: var(--accent); }
+
+/* ── Tags ── */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-height: 10px;
+  margin-bottom: 1.5rem;
+}
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px 5px 12px;
+  background: var(--dark);
+  color: var(--cream);
+  border-radius: 2px;
+  font-size: 12px;
+  font-weight: 400;
+  animation: fadeIn 0.2s ease;
+}
+.tag-del {
+  cursor: pointer;
+  opacity: 0.5;
+  font-size: 14px;
+  line-height: 1;
+  padding: 0 1px;
+  transition: opacity 0.15s;
+}
+.tag-del:hover { opacity: 1; }
+
+/* ── Seasoning Grid ── */
+.s-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 1.5rem;
+}
+.s-chip {
+  padding: 6px 13px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  font-size: 12px;
+  font-family: 'Noto Sans JP', sans-serif;
+  color: var(--mid);
+  background: var(--warm-white);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.s-chip:hover { border-color: var(--border-strong); color: var(--ink); }
+.s-chip.on {
+  background: var(--dark);
+  border-color: var(--dark);
+  color: var(--cream);
+}
+
+/* ── Search Button ── */
+.search-btn {
+  width: 100%;
+  padding: 14px;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 14px;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-weight: 500;
+  cursor: pointer;
+  letter-spacing: 0.08em;
+  margin-bottom: 2rem;
+  transition: background 0.2s, transform 0.1s;
+  position: relative;
+  overflow: hidden;
+}
+.search-btn:hover { background: #B04515; }
+.search-btn:active { transform: scale(0.99); }
+
+/* ── Results Count ── */
+.result-count {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  color: var(--light);
+  margin-bottom: 1rem;
+  display: none;
+}
+
+/* ── Recipe Cards ── */
+.results { display: flex; flex-direction: column; gap: 0; }
+
+.recipe-card {
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+  animation: slideIn 0.3s ease;
+}
+.recipe-card:first-child { border-top: 1px solid var(--border); }
+
+.recipe-header {
+  display: flex;
+  align-items: center;
+  padding: 16px 0;
+  cursor: pointer;
+  gap: 14px;
+}
+.recipe-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--light);
+  min-width: 20px;
+}
+.recipe-info { flex: 1; }
+.recipe-name {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+.recipe-tags {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.recipe-tag-time {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--mid);
+  letter-spacing: 0.05em;
+}
+.recipe-match {
+  font-size: 10px;
+  padding: 2px 7px;
+  background: var(--green-light);
+  color: var(--green);
+  border-radius: 2px;
+}
+.recipe-toggle {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s;
+  color: var(--light);
+}
+.recipe-toggle.open { transform: rotate(180deg); }
+
+/* ── Recipe Body ── */
+.recipe-body {
+  padding: 0 0 20px 34px;
+  display: none;
+}
+.recipe-body.open { display: block; }
+
+.rb-block { margin-bottom: 14px; }
+.rb-block-title {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: var(--light);
+  text-transform: uppercase;
+  margin-bottom: 7px;
+}
+.badge-row { display: flex; flex-wrap: wrap; gap: 5px; }
+.badge {
+  padding: 3px 9px;
+  border-radius: 2px;
+  font-size: 12px;
+  background: var(--border);
+  color: var(--mid);
+}
+.badge.has {
+  background: var(--dark);
+  color: var(--cream);
+}
+.badge.has-ing {
+  background: var(--accent-light);
+  color: var(--accent);
+}
+
+.ratio-box {
+  display: inline-block;
+  padding: 7px 12px;
+  background: var(--warm-white);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  color: var(--ink);
+  letter-spacing: 0.02em;
+  line-height: 1.7;
+}
+
+.steps { display: flex; flex-direction: column; gap: 8px; }
+.step {
+  display: flex;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--ink);
+  line-height: 1.7;
+}
+.step-n {
+  min-width: 18px;
+  height: 18px;
+  background: var(--accent);
+  color: white;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+
+/* ── Empty ── */
+.empty {
+  text-align: center;
+  padding: 3rem 1rem;
+  font-size: 13px;
+  color: var(--light);
+  letter-spacing: 0.05em;
+}
+
+/* ── Animations ── */
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes slideIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-label">Home Cooking</div>
+  <div class="header-title">基本調味料<br>レシピ帖</div>
+  <div class="header-sub">冷蔵庫の食材 × 手持ちの調味料</div>
+</div>
+
+<div class="main">
+
+  <div class="sec-label">食材を入力</div>
+  <div class="input-wrap">
+    <input id="ing-input" class="ing-input" type="text" placeholder="例：鶏もも肉、卵、じゃがいも…" />
+    <button class="add-btn" onclick="addIng()">追加</button>
+  </div>
+  <div class="tags" id="tags"></div>
+
+  <div class="sec-label">手持ちの調味料</div>
+  <div class="s-grid" id="s-grid"></div>
+
+  <button class="search-btn" onclick="search()">レシピを探す</button>
+
+  <div class="result-count" id="result-count"></div>
+  <div class="results" id="results"></div>
+</div>
+
+<script>
+const SEASONINGS = ["醤油","みりん","料理酒","砂糖","塩","味噌","酢","ごま油","サラダ油","マヨネーズ","ケチャップ","ウスターソース","めんつゆ","ポン酢"];
+
+const RECIPES = [
+  { name:"鶏の照り焼き", time:"20分", needs:["鶏もも肉","鶏肉"], seasons:["醤油","みりん","料理酒","砂糖"],
+    ratio:"醤油 : みりん : 料理酒 : 砂糖 = 2 : 2 : 2 : 1",
+    steps:["鶏もも肉を一口大に切り、塩少々をふる","フライパンに油を熱し、皮を下にして中火で焼く","両面に焼き色がついたらタレ（醤油・みりん・料理酒・砂糖）を加える","タレを絡めながら煮詰めて完成"] },
+  { name:"豚の生姜焼き", time:"15分", needs:["豚肉"], seasons:["醤油","みりん","料理酒"],
+    ratio:"醤油 : みりん : 料理酒 = 1 : 1 : 1",
+    steps:["豚ロース肉に塩こしょうをする","フライパンで豚肉を炒め、色が変わったらタレを加える","タレが絡んだら完成"] },
+  { name:"肉じゃが", time:"30分", needs:["じゃがいも","玉ねぎ","牛肉","豚肉"], seasons:["醤油","みりん","料理酒","砂糖"],
+    ratio:"醤油 : みりん : 砂糖 = 3 : 3 : 1",
+    steps:["じゃがいもと玉ねぎを切り、肉と一緒に炒める","水を加え、醤油・みりん・砂糖・料理酒で調味","じゃがいもが柔らかくなるまで中火で煮る"] },
+  { name:"だし巻き卵", time:"10分", needs:["卵"], seasons:["醤油","みりん","料理酒"],
+    ratio:"醤油 : みりん = 1 : 1（少量ずつ）",
+    steps:["卵を割りほぐし、醤油・みりん少量を加えてよく混ぜる","卵焼き器に油を熱し、卵液を3回に分けて流し込む","巻きながら成形して完成"] },
+  { name:"豚汁", time:"25分", needs:["豚肉","大根","にんじん","こんにゃく","ごぼう"], seasons:["味噌","料理酒","醤油"],
+    ratio:"水400ml に 味噌 大さじ2",
+    steps:["野菜と豚肉を食べやすい大きさに切る","鍋で豚肉を炒め、野菜を加えてさらに炒める","水を加えて煮立て、アクを取り、味噌を溶き入れる"] },
+  { name:"酢豚風炒め", time:"20分", needs:["豚肉","玉ねぎ","ピーマン","にんじん"], seasons:["醤油","砂糖","酢","ケチャップ"],
+    ratio:"醤油 : 砂糖 : 酢 : ケチャップ = 1 : 1 : 1 : 1",
+    steps:["豚肉と野菜を一口大に切る","豚肉を炒めて取り出し、野菜を炒める","ソースを混ぜて加え、豚肉を戻し入れて絡める"] },
+  { name:"ポテトサラダ", time:"20分", needs:["じゃがいも","玉ねぎ","きゅうり"], seasons:["塩","マヨネーズ","酢"],
+    ratio:"マヨネーズ 2 : 酢 1 ＋ 塩少々",
+    steps:["じゃがいもを茹でてつぶす","玉ねぎときゅうりは薄切りにして塩もみし水気を絞る","全材料をマヨネーズと酢で和える"] },
+  { name:"ほうれん草のおひたし", time:"10分", needs:["ほうれん草","小松菜"], seasons:["醤油","めんつゆ","ごま油"],
+    ratio:"醤油 : めんつゆ = 1 : 1",
+    steps:["ほうれん草を塩を入れた湯で茹でる","冷水にとって絞り、食べやすい長さに切る","醤油・めんつゆを合わせたタレで和える"] },
+  { name:"鶏そぼろ", time:"15分", needs:["鶏ひき肉","鶏肉"], seasons:["醤油","みりん","料理酒","砂糖"],
+    ratio:"醤油 : みりん : 料理酒 : 砂糖 = 2 : 2 : 2 : 1",
+    steps:["フライパンに鶏ひき肉と調味料をすべて入れる","中火にかけてかき混ぜながら煮詰める","水分がなくなったら完成。ご飯にのせて"] },
+  { name:"麻婆豆腐風", time:"20分", needs:["豆腐","豚肉","豚ひき肉"], seasons:["醤油","料理酒","ごま油","味噌"],
+    ratio:"醤油 : 味噌 : 料理酒 = 1 : 1 : 1",
+    steps:["豆腐を水切りして角切りにする","豚ひき肉を炒め、味噌・醤油・料理酒を加える","豆腐を加えてさっと炒め、ごま油を回しかける"] },
+  { name:"ツナ缶炒め", time:"10分", needs:["ツナ缶","ツナ","玉ねぎ","ほうれん草","小松菜"], seasons:["醤油","塩","ごま油"],
+    ratio:"醤油少量 ＋ 塩で味調整",
+    steps:["玉ねぎをフライパンで炒める","ツナ缶を加えてさっと炒める","醤油・塩で味をととのえ、ごま油を回しかける"] },
+  { name:"卵炒飯", time:"15分", needs:["卵","ご飯","ごはん"], seasons:["醤油","塩","ごま油"],
+    ratio:"醤油は仕上げに少量（大さじ1目安）",
+    steps:["フライパンを強火で熱し、溶き卵を入れてすぐご飯を加える","ほぐしながら炒め、塩で味をととのえる","最後に醤油・ごま油を回しかけてひと炒め"] },
+  { name:"みそ汁", time:"10分", needs:["豆腐","わかめ","なめこ","大根","じゃがいも","玉ねぎ","なす"], seasons:["味噌","料理酒"],
+    ratio:"水400ml に 味噌 大さじ2",
+    steps:["具材を食べやすい大きさに切る","鍋で出汁（またはお湯）を温め、具材を入れて煮る","火を止める直前に味噌を溶き入れる"] },
+  { name:"ナスの味噌炒め", time:"15分", needs:["なす","ナス"], seasons:["味噌","みりん","砂糖","料理酒","ごま油"],
+    ratio:"味噌 : みりん : 砂糖 = 2 : 1 : 0.5",
+    steps:["なすを乱切りにしてフライパンでごま油炒め","しんなりしたら味噌・みりん・砂糖・料理酒を合わせたタレを加える","タレを絡めて完成"] },
+];
+
+let ingredients = [];
+let activeSeasonings = new Set();
+
+// Seasonings
+const sgEl = document.getElementById('s-grid');
+SEASONINGS.forEach(s => {
+  const ch = document.createElement('button');
+  ch.className = 's-chip';
+  ch.textContent = s;
+  ch.onclick = () => { activeSeasonings.has(s) ? activeSeasonings.delete(s) : activeSeasonings.add(s); ch.classList.toggle('on'); };
+  sgEl.appendChild(ch);
+});
+
+// Ingredients
+const ingInput = document.getElementById('ing-input');
+ingInput.addEventListener('keydown', e => { if (e.key === 'Enter') addIng(); });
+
+function addIng() {
+  const val = ingInput.value.trim();
+  if (!val) return;
+  val.split(/[、,，\s]+/).forEach(v => { if (v && !ingredients.includes(v)) ingredients.push(v); });
+  ingInput.value = '';
+  renderTags();
+}
+
+function renderTags() {
+  const el = document.getElementById('tags');
+  el.innerHTML = '';
+  ingredients.forEach((ing, i) => {
+    const tag = document.createElement('div');
+    tag.className = 'tag';
+    tag.innerHTML = ing + ' <span class="tag-del" onclick="removeIng(' + i + ')">×</span>';
+    el.appendChild(tag);
+  });
+}
+function removeIng(i) { ingredients.splice(i, 1); renderTags(); }
+
+// Normalize
+function norm(s) { return s.replace(/[ぁ-ん]/g, c => String.fromCharCode(c.charCodeAt(0)+0x60)); }
+
+function search() {
+  const resEl = document.getElementById('results');
+  const countEl = document.getElementById('result-count');
+  const normIngs = ingredients.map(norm);
+
+  const matched = RECIPES.filter(r => {
+    const ingMatch = ingredients.length === 0 || r.needs.some(n => normIngs.some(ni => ni.includes(norm(n)) || norm(n).includes(ni)));
+    const seaMatch = activeSeasonings.size === 0 || r.seasons.some(s => activeSeasonings.has(s));
+    return ingMatch && seaMatch;
+  }).sort((a, b) => {
+    const aS = a.seasons.filter(s => activeSeasonings.has(s)).length;
+    const bS = b.seasons.filter(s => activeSeasonings.has(s)).length;
+    return bS - aS;
+  });
+
+  if (!matched.length) {
+    countEl.style.display = 'none';
+    resEl.innerHTML = '<div class="empty">該当するレシピが見つかりませんでした<br>食材や調味料を変えてみてください</div>';
+    return;
+  }
+
+  countEl.style.display = 'block';
+  countEl.textContent = matched.length + ' recipes found';
+
+  resEl.innerHTML = matched.map((r, i) => {
+    const normI = normIngs;
+    const ingBadges = r.needs.map(n => {
+      const hit = normI.some(ni => ni.includes(norm(n)) || norm(n).includes(ni));
+      return `<span class="badge ${hit ? 'has-ing' : ''}">${n}</span>`;
+    }).join('');
+    const seaBadges = r.seasons.map(s => `<span class="badge ${activeSeasonings.has(s) ? 'has' : ''}">${s}</span>`).join('');
+    const steps = r.steps.map((s, j) => `<div class="step"><div class="step-n">${j+1}</div><div>${s}</div></div>`).join('');
+    const matchCount = r.seasons.filter(s => activeSeasonings.has(s)).length;
+    const matchBadge = matchCount > 0 ? `<span class="recipe-match">調味料 ${matchCount}/${r.seasons.length} 一致</span>` : '';
+    return `<div class="recipe-card">
+      <div class="recipe-header" onclick="toggle(${i})">
+        <div class="recipe-num">${String(i+1).padStart(2,'0')}</div>
+        <div class="recipe-info">
+          <div class="recipe-name">${r.name}</div>
+          <div class="recipe-tags"><span class="recipe-tag-time">${r.time}</span>${matchBadge}</div>
+        </div>
+        <div class="recipe-toggle" id="tog-${i}">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 5l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+      <div class="recipe-body" id="body-${i}">
+        <div class="rb-block"><div class="rb-block-title">食材</div><div class="badge-row">${ingBadges}</div></div>
+        <div class="rb-block"><div class="rb-block-title">調味料</div><div class="badge-row">${seaBadges}</div></div>
+        <div class="rb-block"><div class="rb-block-title">調味比率</div><div class="ratio-box">${r.ratio}</div></div>
+        <div class="rb-block"><div class="rb-block-title">作り方</div><div class="steps">${steps}</div></div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function toggle(i) {
+  const body = document.getElementById('body-' + i);
+  const tog = document.getElementById('tog-' + i);
+  body.classList.toggle('open');
+  tog.classList.toggle('open');
+}
+</script>
+</body>
+</html>
